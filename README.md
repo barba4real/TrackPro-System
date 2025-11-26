@@ -5,6 +5,48 @@
 
 A comprehensive, full-featured courier and shipping management system with real-time tracking, admin console, and customer portal.
 
+> 🎯 **Looking for a demo?** This is a production-ready system demonstrating enterprise-level PHP development, database design, and full-stack architecture. Perfect for roles requiring backend expertise, API design, and business logic implementation.
+
+---
+
+## 📸 Screenshots & Demo
+
+| Feature | Description |
+|---------|-------------|
+| 🏠 **Landing Page** | Professional hero section with service overview and quick tracking box |
+| 📊 **Admin Dashboard** | Real-time KPIs, shipment analytics, driver performance metrics |
+| 🎫 **Shipment Management** | Create, edit, track, and manage shipments with bulk operations |
+| 🗺️ **Tracking Interface** | Real-time package tracking with timeline events and location map |
+| ⚙️ **Settings Panel** | Email/SMS configuration, pricing rules, system settings |
+
+**Live Demo Links:** *(Add deployed instance URLs here — e.g., Heroku, AWS, or local instructions)*
+- Main Site: `http://localhost/CourierPro/`
+- Admin Panel: `http://localhost/CourierPro/admin/`
+
+---
+
+## ⚡ Quick Start
+
+Get CourierPro running in 3 steps:
+
+```bash
+# 1. Clone and navigate
+git clone https://github.com/barba4real/CourierPro.git
+cd CourierPro
+
+# 2. Import database schema
+mysql -u root -p courier_pro < database/schema.sql
+
+# 3. Update database credentials and run
+# Edit config/database.php with your MySQL credentials, then visit:
+# http://localhost/CourierPro/
+```
+
+**Requirements:** PHP 8.0+, MySQL 5.7+, XAMPP/WAMP/LAMP  
+**Time to Setup:** ~5 minutes
+
+---
+
 ## 🚀 Features
 
 ### Core Functionality
@@ -107,6 +149,58 @@ CourierPro/
 └── index.php             # Main landing page
 ```
 
+## 🏗️ System Architecture
+
+```
+┌─────────────────────────────────────────────────────────────────┐
+│                      CLIENT LAYER                               │
+├─────────────────┬─────────────────┬─────────────────────────────┤
+│  Landing Page   │  Admin Console  │  Customer Portal            │
+│  (Bootstrap 5)  │  (Dashboard)    │  (Tracking, Booking)        │
+└────────┬────────┴────────┬────────┴─────────────────┬───────────┘
+         │                 │                          │
+         └─────────────────┼──────────────────────────┘
+                           │ HTTP Requests
+         ┌─────────────────▼──────────────────────────┐
+         │      ROUTING & REQUEST HANDLING            │
+         │  (.htaccess, index.php, routing logic)     │
+         └─────────────────┬──────────────────────────┘
+                           │
+         ┌─────────────────▼──────────────────────────┐
+         │    CORE APPLICATION LAYER (PHP)            │
+         ├─────────────────────────────────────────────┤
+         │  ✓ CourierSystem Class                      │
+         │  ✓ TrackingAPI Class                        │
+         │  ✓ Database Connection (PDO)               │
+         │  ✓ Security Functions (CSRF, Hashing)      │
+         │  ✓ Business Logic (Shipments, Routes)      │
+         └─────────────────┬──────────────────────────┘
+                           │
+         ┌─────────────────▼──────────────────────────┐
+         │   REST API LAYER (/api/tracking.php)       │
+         │  (JSON responses, third-party integration) │
+         └─────────────────┬──────────────────────────┘
+                           │
+         ┌─────────────────▼──────────────────────────┐
+         │    DATABASE LAYER (MySQL 8.0)              │
+         ├─────────────────────────────────────────────┤
+         │  • users (admins, drivers, customers)       │
+         │  • shipments (tracking, status)             │
+         │  • tracking_events (real-time updates)      │
+         │  • routes (optimization)                    │
+         │  • payments (transactions)                  │
+         │  • vehicles & drivers (fleet mgmt)          │
+         └─────────────────────────────────────────────┘
+```
+
+**Key Design Patterns:**
+- **MVC-like Structure**: Controllers (pages), Models (classes), Views (templates)
+- **PDO Database Layer**: Prepared statements for SQL injection protection
+- **Modular Components**: Reusable classes and functions
+- **REST API**: Stateless endpoints for third-party integrations
+
+---
+
 ## 🔧 Key Components
 
 ### Database Schema
@@ -196,6 +290,309 @@ POST /api/tracking.php
   "longitude": -74.0060
 }
 ```
+
+## 📊 API Documentation
+
+### Base URL
+```
+http://localhost/CourierPro/api/tracking.php
+```
+
+### Overview
+The REST API is designed for third-party integrations, mobile apps, and external systems. All responses are JSON-formatted.
+
+### Authentication
+Currently, basic authentication via query parameters. (For production, implement OAuth2 or API keys)
+
+### Core Endpoints
+
+#### 1️⃣ Get Shipment Tracking
+**Retrieve real-time tracking information for a shipment**
+
+```
+GET /api/tracking.php?tracking=CP20241201001
+```
+
+**Response:**
+```json
+{
+  "status": "in_transit",
+  "tracking_number": "CP20241201001",
+  "current_location": "Distribution Center, Lagos",
+  "estimated_delivery": "2024-12-05",
+  "events": [
+    {
+      "timestamp": "2024-12-01 14:30:00",
+      "status": "picked_up",
+      "description": "Package picked up from sender",
+      "location": "Lekki, Lagos"
+    },
+    {
+      "timestamp": "2024-12-02 08:00:00",
+      "status": "in_transit",
+      "description": "Package in transit",
+      "location": "Ikorodu, Lagos"
+    }
+  ]
+}
+```
+
+#### 2️⃣ Create New Shipment
+**Create a new shipment in the system**
+
+```
+POST /api/tracking.php
+Content-Type: application/json
+```
+
+**Request Body:**
+```json
+{
+  "action": "create_shipment",
+  "pickup_location": "123 Main St, Lagos",
+  "delivery_location": "456 Oak Ave, Ibadan",
+  "recipient_name": "John Doe",
+  "recipient_phone": "08012345678",
+  "package_description": "Electronic goods",
+  "weight": "2.5kg",
+  "service_type": "express",
+  "amount": "5000.00"
+}
+```
+
+**Response:**
+```json
+{
+  "success": true,
+  "tracking_number": "CP20241202005",
+  "shipment_id": 456,
+  "message": "Shipment created successfully"
+}
+```
+
+#### 3️⃣ Update Shipment Status
+**Update shipment progress (admin/driver only)**
+
+```
+POST /api/tracking.php
+Content-Type: application/json
+```
+
+**Request Body:**
+```json
+{
+  "action": "update_status",
+  "shipment_id": 456,
+  "status": "out_for_delivery",
+  "description": "Driver is on the way",
+  "latitude": 6.5244,
+  "longitude": 3.3792
+}
+```
+
+**Response:**
+```json
+{
+  "success": true,
+  "message": "Shipment status updated"
+}
+```
+
+#### 4️⃣ Add Tracking Event
+**Log a new tracking event for real-time updates**
+
+```
+POST /api/tracking.php
+Content-Type: application/json
+```
+
+**Request Body:**
+```json
+{
+  "action": "add_event",
+  "shipment_id": 456,
+  "status": "checkpoint_passed",
+  "description": "Package passed checkpoint in Mowe",
+  "location": "Mowe, Ogun State",
+  "latitude": 6.6520,
+  "longitude": 3.3535
+}
+```
+
+**Response:**
+```json
+{
+  "success": true,
+  "event_id": 789,
+  "timestamp": "2024-12-02 15:45:00"
+}
+```
+
+### Error Handling
+
+All errors return appropriate HTTP status codes and JSON responses:
+
+```json
+{
+  "success": false,
+  "error": "Shipment not found",
+  "code": 404
+}
+```
+
+### Rate Limiting
+- No rate limiting currently implemented (add for production)
+- Recommended: 100 requests per minute per API key
+
+---
+
+## 🌍 Deployment Guide
+
+### Option 1: Heroku Deployment
+
+**Prerequisites:** Heroku CLI, ClearDB MySQL add-on
+
+```bash
+# 1. Login to Heroku
+heroku login
+
+# 2. Create a new Heroku app
+heroku create courier-pro-app
+
+# 3. Add MySQL database
+heroku addons:create cleardb:ignite
+
+# 4. Get database credentials
+heroku config | grep CLEARDB_DATABASE_URL
+
+# 5. Update config/database.php with Heroku credentials
+# Parse the ClearDB URL and extract host, username, password, dbname
+
+# 6. Push to Heroku
+git push heroku main
+
+# 7. Run database migration
+heroku run "mysql -h<host> -u<user> -p<password> <dbname> < database/schema.sql"
+
+# 8. Access your app
+heroku open
+```
+
+**Heroku App URL:** `https://courier-pro-app.herokuapp.com`
+
+---
+
+### Option 2: AWS Deployment (EC2 + RDS)
+
+**Prerequisites:** AWS Account, EC2 instance (Ubuntu 22.04), RDS MySQL instance
+
+#### Step 1: Set up EC2 Instance
+```bash
+# SSH into EC2
+ssh -i your-key.pem ubuntu@your-ec2-ip
+
+# Update system
+sudo apt update && sudo apt upgrade -y
+
+# Install PHP and Apache
+sudo apt install php php-mysql apache2 -y
+
+# Enable Apache modules
+sudo a2enmod rewrite
+
+# Start Apache
+sudo systemctl start apache2
+sudo systemctl enable apache2
+```
+
+#### Step 2: Deploy CourierPro
+```bash
+# Navigate to web root
+cd /var/www/html
+
+# Clone the repository
+git clone https://github.com/barba4real/CourierPro.git
+
+# Set permissions
+sudo chown -R www-data:www-data CourierPro
+sudo chmod -R 755 CourierPro
+
+# Update database config with RDS endpoint
+nano CourierPro/config/database.php
+# Update: host = RDS endpoint, username = RDS username, password = RDS password
+```
+
+#### Step 3: Configure RDS MySQL
+```bash
+# Connect to RDS
+mysql -h <RDS-endpoint> -u admin -p -e "CREATE DATABASE courier_pro;"
+
+# Import schema
+mysql -h <RDS-endpoint> -u admin -p courier_pro < CourierPro/database/schema.sql
+```
+
+#### Step 4: Configure Apache Virtual Host
+```bash
+# Create virtual host config
+sudo nano /etc/apache2/sites-available/courier-pro.conf
+
+# Add:
+<VirtualHost *:80>
+    ServerName your-domain.com
+    ServerAdmin admin@your-domain.com
+    DocumentRoot /var/www/html/CourierPro
+    
+    <Directory /var/www/html/CourierPro>
+        AllowOverride All
+        Require all granted
+    </Directory>
+</VirtualHost>
+
+# Enable site and restart Apache
+sudo a2ensite courier-pro.conf
+sudo systemctl reload apache2
+```
+
+#### Step 5: Enable HTTPS (SSL/TLS)
+```bash
+# Install Certbot
+sudo apt install certbot python3-certbot-apache -y
+
+# Get SSL certificate (Let's Encrypt)
+sudo certbot --apache -d your-domain.com
+
+# Auto-renewal
+sudo systemctl start certbot.timer
+```
+
+**AWS App URL:** `https://your-domain.com`
+
+---
+
+### Option 3: cPanel/Shared Hosting
+
+1. Upload files via FTP/File Manager to `public_html`
+2. Create MySQL database via cPanel
+3. Import `database/schema.sql` using phpMyAdmin
+4. Update `config/database.php` with hosting credentials
+5. Access via: `https://your-domain.com`
+
+---
+
+### Production Checklist
+
+- [ ] **Database:** Set strong MySQL credentials, enable backups
+- [ ] **PHP:** Update to PHP 8.2+, disable error display
+- [ ] **HTTPS:** Enable SSL/TLS certificate
+- [ ] **Config:** Update `config/database.php` with production credentials
+- [ ] **Email:** Configure SMTP for notifications
+- [ ] **Security:** Set proper file permissions (755 for dirs, 644 for files)
+- [ ] **Logging:** Enable error logging to file
+- [ ] **Monitoring:** Set up uptime monitoring and alerts
+- [ ] **Performance:** Enable database query caching, use CDN for assets
+- [ ] **Backup:** Implement automated daily database backups
+
+---
 
 ## 🔒 Security Considerations
 
