@@ -1,4 +1,4 @@
-# CourierPro - Professional Courier & Freight Management System
+# TrackPro System - Professional Courier & Freight Management
 
 ![License](https://img.shields.io/badge/license-MIT-blue.svg)
 ![Language](https://img.shields.io/badge/language-PHP-8892BF.svg)
@@ -27,7 +27,7 @@ A comprehensive, full-featured courier and shipping management system with real-
 
 ## ⚡ Quick Start
 
-Get CourierPro running in 3 steps:
+Get TrackPro System running in 3 steps:
 
 ```bash
 # 1. Clone and navigate
@@ -696,4 +696,4 @@ This project is licensed under the MIT License - see the LICENSE file for detail
 
 ---
 
-**CourierPro** - Professional shipping management made simple.
+**TrackPro System** - Professional shipping management made simple.
