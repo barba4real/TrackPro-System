@@ -242,12 +242,34 @@ The system is designed for scalability:
 
 This project is licensed under the MIT License - see the LICENSE file for details.
 
-## 📞 Support
+## 📞 Support & Contact
 
-For support and questions:
-- Email: support@courierpro.com
-- Documentation: [API Docs](docs/api.md)
-- Issues: [GitHub Issues](issues/)
+**Developer:** Dave Oluwafemi - Full Stack Developer  
+**Company:** Endless Pro Solutions  
+**Experience:** 7+ Years in Web Application Development  
+
+### 🤝 Professional Inquiries
+- **Email:** [daveoluwafemi6@gmail.com](mailto:daveoluwafemi6@gmail.com)
+- **LinkedIn:** [Dave Oluwafemi](https://www.linkedin.com/in/dave-oluwafemi-53b716132/)
+- **WhatsApp:** [+234 813 116 5878](https://wa.me/2348131165878)
+- **GitHub:** [@barba4real](https://github.com/barba4real)
+
+### 💼 Available for:
+- Full-time remote positions
+- Contract development work
+- Freelance projects
+- Technical consultations
+
+### 🛠️ Skills Demonstrated in This Project:
+- **Backend:** PHP 8.2+, MySQL, RESTful APIs
+- **Frontend:** Bootstrap 5, JavaScript, Responsive Design
+- **Architecture:** MVC Pattern, Database Design, Security Implementation
+- **Features:** Real-time tracking, Admin dashboards, Multi-user systems
+
+### 📋 Project Support
+- **Issues:** [GitHub Issues](https://github.com/barba4real/CourierPro/issues)
+- **Documentation:** See SETUP.md for installation guide
+- **Custom Development:** Contact for modifications or similar projects
 
 ## 🎯 Roadmap
 
