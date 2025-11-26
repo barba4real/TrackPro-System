@@ -1,0 +1,51 @@
+name: PHP Lint
+
+on:
+  pull_request:
+  push:
+    branches: [ main ]
+
+jobs:
+  phplint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Setup PHP
+        uses:shivammathur/setup-php@v2
+        with:
+          php-version: '8.1'
+      - name: Run PHP lint
+        run: |
+          files=$(git ls-files '*.php')
+          set -e
+          for f in $files; do
+            php -l "$f"
+          done
+name: PHP Lint
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Setup PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.2'
+      - name: Show PHP version
+        run: php -v
+      - name: PHP syntax check
+        run: |
+          set -e
+          files=$(git ls-files '*.php')
+          if [ -z "$files" ]; then
+            echo "No PHP files to lint.";
+            exit 0;
+          fi
+          echo "$files" | xargs -n1 -I{} bash -c "php -l '{}' || exit 1"

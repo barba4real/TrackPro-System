@@ -33,7 +33,8 @@ source database/schema.sql
 ### 5. Access Application
 - Main Site: `http://localhost/CourierPro/`
 - Admin Panel: `http://localhost/CourierPro/admin/`
-- Default Admin Login: `admin@courierpro.com` / `password`
+
+Important: There are no secure default admin credentials in the repository. If you need an admin account for local testing, create one manually (via the application registration flow or by inserting a user into the `users` table). Use `password_hash()` to generate the password hash. Change any credentials before deploying to production.
 
 ## Production Deployment
 

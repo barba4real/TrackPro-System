@@ -1,5 +1,8 @@
 # CourierPro - Professional Courier & Freight Management System
 
+![License](https://img.shields.io/badge/license-MIT-blue.svg)
+![Language](https://img.shields.io/badge/language-PHP-8892BF.svg)
+
 A comprehensive, full-featured courier and shipping management system with real-time tracking, admin console, and customer portal.
 
 ## 🚀 Features
@@ -38,6 +41,7 @@ A comprehensive, full-featured courier and shipping management system with real-
 - **Backend**: PHP 8.2+ with PDO
 - **Database**: MySQL 8.0
 - **Frontend**: Bootstrap 5, JavaScript
+ - **Repo**: https://github.com/barba4real/CourierPro (proposed)
 - **APIs**: RESTful with JSON responses
 - **Maps**: Google Maps API integration ready
 - **Notifications**: Email/SMS gateway integration
@@ -74,8 +78,10 @@ A comprehensive, full-featured courier and shipping management system with real-
    - Admin Panel: `http://localhost/CourierPro/admin/`
    - Customer Portal: `http://localhost/CourierPro/customer/`
 
-### Default Login
-- **Admin**: admin@courierpro.com / password
+### Default Login (Demo only)
+- **Note**: The project does not include secure production credentials. The "admin@courierpro.com / password" entry previously shown was for local demo/testing only and has been removed for security.
+
+To create an admin user for local testing, either register a new user through the app (if registration is enabled) or insert one into the `users` table and set a hashed password with PHP's `password_hash()` function. Always change default credentials before deploying to production.
 
 ## 📁 Project Structure
 
